@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   build-and-push:
@@ -34,7 +35,7 @@ jobs:
           context: .
           file: Dockerfile
           push: true
-          tags: lamdb/it4409-sample:staging
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/it4409-sample:staging
 
   deploy:
     name: Deploy to Server
